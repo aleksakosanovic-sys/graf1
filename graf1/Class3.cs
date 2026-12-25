@@ -319,5 +319,70 @@ namespace graf1
             }
             return rez;
         }
+        public void Prim()
+{
+    int n = Cvor.Length;
+    if (n == 0) return;
+
+    int[] Cena = new int[n];
+    int[] Roditelj = new int[n];
+    bool[] UStablu = new bool[n];
+    for (int i = 0; i < n; i++)
+    {
+        Cena[i] = int.MaxValue;
+        Roditelj[i] = -1;
+    }
+    Cena[0] = 0;
+
+    int ukupno = 0;
+    int broj = 0;
+    List<grana_t> resenje = new List<grana_t>();
+
+    for (int k = 0; k < n; k++)
+    {
+        int u = -1;
+        for (int i = 0; i < n; i++)
+        {
+            if (!UStablu[i] && Cena[i] != int.MaxValue && (u == -1 || Cena[i] < Cena[u]))
+            {
+                u = i;
+            }
+        }
+        if (u == -1) break;
+
+        UStablu[u] = true;
+        broj++;
+        if (Roditelj[u] != -1)
+        {
+            grana_t Nova = new grana_t();
+            Nova.from = Roditelj[u];
+            Nova.to = u;
+            Nova.w = Cena[u];
+            resenje.Add(Nova);
+            ukupno += Cena[u];
+        }
+
+        foreach (grana g in grane[u])
+        {
+            if (!UStablu[g.cvor] && g.tezina < Cena[g.cvor])
+            {
+                Cena[g.cvor] = g.tezina;
+                Roditelj[g.cvor] = u;
+            }
+        }
+    }
+
+    if (broj < n)
+    {
+        Console.WriteLine("Graf nije povezan, nema razapinjuceg stabla");
+        return;
+    }
+    Console.WriteLine("Resenje");
+    foreach (grana_t g in resenje)
+    {
+        Console.WriteLine("Grana " + Cvor[g.from] + " - " + Cvor[g.to] + " Tezina:" + g.w);
+    }
+    Console.WriteLine("Ukupna tezina: " + ukupno);
+}
     }
 }
