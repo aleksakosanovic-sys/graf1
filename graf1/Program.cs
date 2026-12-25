@@ -28,6 +28,7 @@ namespace graf1
                 Console.WriteLine("9. Belman Ford ");
                 Console.WriteLine("10. Kruskal ");
                 Console.WriteLine("11. Dajkstra ");
+                Console.WriteLine("12. Prim ");
                 Console.WriteLine("0. Kraj ");
                 izbor = Convert.ToInt32(Console.ReadLine());
                 switch (izbor)
@@ -77,6 +78,12 @@ namespace graf1
                             Console.WriteLine(Prvi.Dajkstra(pocetni));
                         }
                         break;
+                    case 12:
+    if (Prvi != null)
+    {
+        Prvi.Prim();
+    }
+    break;
                     default:
                         break;
                 }
